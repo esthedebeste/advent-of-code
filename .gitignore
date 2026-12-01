@@ -5,4 +5,5 @@ build
 input
 output
 vcpkg_installed
+CMakeUserPresets.json
 CMakeUserSettings.json

@@ -27,10 +27,16 @@ int main() {
 	std::clog.tie(nullptr);
 
 	std::chrono::high_resolution_clock::duration total_time{};
-	auto input =
-		internal::timeit([&] { return internal::parse_input(::input); }, "Processing input...", "Done processing input!", total_time);
-	call_part_1(input, total_time);
-	call_part_2(input, total_time);
+#ifdef PROFILE
+	for (int i = 0; i < PROFILE; ++i) {
+#endif
+		auto input =
+			internal::timeit([&] { return internal::parse_input(::input); }, "Processing input...", "Done processing input!", total_time);
+		call_part_1(input, total_time);
+		call_part_2(input, total_time);
+#ifdef PROFILE
+	}
+#endif
 	std::cout << "Done running day " AOC_DAY_STR " in " << std::chrono::duration_cast<dmilli>(total_time).count() << "ms!\n";
 	return 0;
 }
