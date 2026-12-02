@@ -42,7 +42,7 @@ template <class TR> auto split_by(char delim = '\n', TR transform = just_a_strin
 			if constexpr (std::is_same_v<T, std::string_view>) {
 				std::vector<R> lines;
 				while (x.size() > 0) {
-					size_t newline = x.find('\n');
+					size_t newline = x.find(delim);
 					if (newline == std::string_view::npos) {
 						lines.push_back(transform(x)); // last line
 						break;
@@ -51,6 +51,12 @@ template <class TR> auto split_by(char delim = '\n', TR transform = just_a_strin
 						x = x.substr(newline + 1);
 					}
 				}
+				return lines;
+			} else if constexpr (std::is_same_v<T, std::istream>) {
+				// suboptimal but only inserted for backwards compatability
+				std::vector<R> lines;
+				std::string line;
+				while (std::getline(x, line, delim)) lines.push_back(transform(line));
 				return lines;
 			} else
 				static_assert(fals<T>, "split_by requires a string or istream or string_view, got a T");
@@ -134,4 +140,12 @@ template <class N = int> auto to_num(int base = 10) {
 			return parse<N>(str);
 		}
 	};
+}
+
+std::string_view trim(std::string_view str) {
+	constexpr std::string_view ws = " \t\n\r";
+	auto start = str.find_first_not_of(ws);
+	assert_assume(start != std::string_view::npos);
+	auto end = str.find_last_not_of(ws);
+	return str.substr(start, end - start + 1);
 }

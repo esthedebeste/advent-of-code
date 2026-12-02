@@ -1,25 +1,35 @@
 {
- "version": 2,
- "configurePresets": [
-	{
-	 "name": "vcpkg",
-	 "generator": "Ninja Multi-Config",
-	 "binaryDir": "${sourceDir}/build",
-	 "cacheVariables": {
-		"CMAKE_TOOLCHAIN_FILE": "$env{VCPKG_ROOT}/scripts/buildsystems/vcpkg.cmake"
-	 }
-	}
- ],
- "buildPresets": [
-	{
-	 "name": "Debug",
-	 "configuration": "Debug",
-	 "configurePreset": "vcpkg"
-	},
-	{
-	 "name": "RelWithDebInfo",
-	 "configuration": "RelWithDebInfo",
-	 "configurePreset": "vcpkg"
-	}
- ]
+	"version": 2,
+	"configurePresets": [
+		{
+			"name": "vcpkg-Debug",
+			"generator": "Ninja",
+			"binaryDir": "${sourceDir}/build/Debug",
+			"cacheVariables": {
+				"CMAKE_TOOLCHAIN_FILE": "$env{VCPKG_ROOT}/scripts/buildsystems/vcpkg.cmake",
+				"CMAKE_BUILD_TYPE": "Debug"
+			}
+		},
+		{
+			"name": "vcpkg-RelWithDebInfo",
+			"generator": "Ninja",
+			"binaryDir": "${sourceDir}/build/RelWithDebInfo",
+			"cacheVariables": {
+				"CMAKE_TOOLCHAIN_FILE": "$env{VCPKG_ROOT}/scripts/buildsystems/vcpkg.cmake",
+				"CMAKE_BUILD_TYPE": "RelWithDebInfo"
+			}
+		}
+	],
+	"buildPresets": [
+		{
+			"name": "Debug",
+			"configuration": "Debug",
+			"configurePreset": "vcpkg-Debug"
+		},
+		{
+			"name": "RelWithDebInfo",
+			"configuration": "RelWithDebInfo",
+			"configurePreset": "vcpkg-RelWithDebInfo"
+		}
+	]
 }

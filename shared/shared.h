@@ -35,7 +35,11 @@ void timeit(const std::string_view name, auto func) {
 namespace internal {
 	really_always_inline auto parse_input(InputTransform auto transform) {
 #ifndef AOC_INPUT_PATH
+#ifdef SOURCE_DIR
+		const std::string path = SOURCE_DIR "/input/" AOC_YEAR_STR "/" AOC_DAY_STR ".txt";
+#else
 		const std::string path = "./input/" AOC_YEAR_STR "/" AOC_DAY_STR ".txt";
+#endif
 		std::cout << "Opening " << path << "..." << std::flush;
 		std::ifstream file(path, std::ios_base::binary);
 		if (!file.is_open()) {

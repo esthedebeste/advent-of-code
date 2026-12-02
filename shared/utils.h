@@ -20,6 +20,11 @@
 #else
 #define really_always_inline inline __attribute__((always_inline))
 #endif
+
+#define assert_assume(...)                                                                                                                 \
+	assert(__VA_ARGS__);                                                                                                                     \
+	[[assume(__VA_ARGS__)]]
+
 constexpr auto max(auto first, auto... args) {
 	auto curr = first;
 	(..., (curr > args ? curr : curr = args));
