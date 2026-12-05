@@ -29,6 +29,7 @@ namespace utils {
 		constexpr bool is(size_t index) { return this->index() == index; }
 
 		template <class... Fs> constexpr auto visit(Fs... fs) { return std::visit(overloaded{fs...}, *this); }
+		template <class... Fs> constexpr auto visit(Fs... fs) const { return std::visit(overloaded{fs...}, *this); }
 
 		template <size_t start = 0, size_t end = size(), bool inclusive> static void for_each(auto fn) {
 			(
