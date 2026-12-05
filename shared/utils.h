@@ -119,6 +119,18 @@ inline bool check(std::string_view &in, const char character) {
 	return result;
 }
 
+inline std::string_view get_line(std::string_view &in) {
+	const auto eol = in.find('\n');
+	if (eol == std::string::npos) {
+		const auto line = in;
+		in = {};
+		return line;
+	}
+	const auto line = in.substr(0, eol);
+	in = in.substr(eol + 1);
+	return line;
+}
+
 /// use as you would `check`, but this asserts that it must match
 template <class I, class C> inline void assert_check(I &in, C c) {
 	bool passed = check(in, c);
