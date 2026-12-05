@@ -1,6 +1,3 @@
-#include <unordered_set>
-
-
 #include "shared.h"
 #include "variant.h"
 using n_t = int;
@@ -95,27 +92,40 @@ static Input input(std::string_view in) {
 	return buttons;
 }
 
-static int part_1(const Input &input) {
-	std::unordered_set<n_t> numbers{};
+static n_t part_1(const Input &input) {
+	static std::array<bool, 10000> seen{};
+	seen.fill(false);
+	n_t total = 0;
 	for (const Button &button_1 : input) {
 		n_t after_button_1 = button_1.visit([&](const auto &b) { return b.apply(0); });
-		numbers.insert(after_button_1);
+		if (!seen[after_button_1]) {
+			seen[after_button_1] = true;
+			total += after_button_1;
+		}
 		for (const Button &button_2 : input) {
 			n_t after_button_2 = button_2.visit([&](const auto &b) { return b.apply(after_button_1); });
-			numbers.insert(after_button_2);
+			if (!seen[after_button_2]) {
+				seen[after_button_2] = true;
+				total += after_button_2;
+			}
 			for (const Button &button_3 : input) {
 				n_t after_button_3 = button_3.visit([&](const auto &b) { return b.apply(after_button_2); });
-				numbers.insert(after_button_3);
+				if (!seen[after_button_3]) {
+					seen[after_button_3] = true;
+					total += after_button_3;
+				}
 			}
 		}
 	}
-	return std::accumulate(numbers.begin(), numbers.end(), 0);
+	return total;
 }
 
-static int part_2(const Input &input) {
-	std::unordered_set<n_t> seen{};
+static n_t part_2(const Input &input) {
+	static std::array<bool, 10000> seen{};
+	seen.fill(false);
 	std::vector<n_t> queue{};
 	queue.push_back(0);
+	n_t total = 0;
 	while (!queue.empty()) {
 		n_t current = queue.back();
 		queue.pop_back();
@@ -123,11 +133,14 @@ static int part_2(const Input &input) {
 			n_t after_button = button.visit([&](const auto &b) { return b.apply(current); });
 			if (after_button > 9999)
 				continue;
-			if (seen.insert(after_button).second) // if newly inserted
+			if (!seen[after_button]) {
+				seen[after_button] = true;
+				total += after_button;
 				queue.push_back(after_button);
+			}
 		}
 	}
-	return std::accumulate(seen.begin(), seen.end(), 0);
+	return total;
 }
 
 #include "main.h"
