@@ -119,8 +119,24 @@ inline bool check(std::string_view &in, const char character) {
 	return result;
 }
 
+inline std::string_view read_until(std::string_view &in, const char delim) {
+	const auto eol = in.find(delim);
+	if (eol == std::string::npos) {
+		const auto line = in;
+		in = {};
+		return line;
+	}
+	const auto line = in.substr(0, eol);
+	in = in.substr(eol + 1);
+	return line;
+}
+
 inline std::string_view get_line(std::string_view &in) {
-	const auto eol = in.find('\n');
+	return read_until(in, '\n');
+}
+
+inline std::string_view read_until_one_of(std::string_view &in, const std::string_view delim) {
+	const auto eol = in.find_first_of(delim);
 	if (eol == std::string::npos) {
 		const auto line = in;
 		in = {};
