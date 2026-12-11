@@ -115,13 +115,26 @@ template <class T = int> T parse_num(std::string_view str, int base = 10) {
 	return number;
 }
 
+/// Like parse_num, except it supports a + at the start
+template <class T = int> T parse_num_plus(std::string_view str, const int base = 10) {
+	if (str.front() == '+')
+		str.remove_prefix(1);
+	return parse_num<T>(str, base);
+}
 
 template <class T = int> T parse_num_from(std::string_view &str, int base = 10) {
 	T number;
-	auto [ptr, ec] = std::from_chars(str.data(), str.data() + str.size(), number);
+	auto [ptr, ec] = std::from_chars(str.data(), str.data() + str.size(), number, base);
 	assert(ec == std::errc{});
 	str = std::string_view{ptr, str.data() + str.size()}; // advance beyond this number
 	return number;
+}
+
+/// Like parse_num, except it supports a + at the start
+template <class T = int> T parse_num_from_plus(std::string_view &str, const int base = 10) {
+	if (str.front() == '+')
+		str.remove_prefix(1);
+	return parse_num_from<T>(str, base);
 }
 
 template <class T = int> auto parse(std::istream &input) {

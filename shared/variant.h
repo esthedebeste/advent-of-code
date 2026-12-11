@@ -23,8 +23,11 @@ namespace utils {
 
 		template <class T> static consteval size_t index_of() { return index_in_pack<T, Ts...>::value; };
 		template <class T> constexpr T get() { return std::get<T>(*this); }
+		template <class T> constexpr T get() const { return std::get<T>(*this); }
+		template <class T> constexpr std::add_pointer_t<T> get_if() { return std::get_if<T>(this); }
+		template <class T> constexpr std::add_pointer_t<const T> get_if() const { return std::get_if<T>(this); }
 
-		template <class T> constexpr bool is() { return std::holds_alternative<T>(*this); }
+		template <class T> [[nodiscard]] constexpr bool is() const { return std::holds_alternative<T>(*this); }
 
 		constexpr bool is(size_t index) { return this->index() == index; }
 
