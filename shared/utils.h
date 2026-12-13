@@ -150,21 +150,21 @@ inline std::string_view read_until_one_of(std::string_view &in, const std::strin
 /// use as you would `check`, but this asserts that it must match
 template <class I, class C> inline void assert_check(I &in, C c) {
 	bool passed = check(in, c);
-	assert(passed);
+	assert_assume(passed);
 }
 
 /// usage: assert_check(input, "Index: ");
 /// skip a string and assert that it does match
 template <class I, size_t Len> inline void assert_check(I &in, const char (&s)[Len]) {
 	bool passed = check(in, s);
-	assert(passed);
+	assert_assume(passed);
 }
 
 /// usage: assert_check(input, isdigit);
 /// skip a character and assert that it does match
 template <class I> inline void assert_check(I &in, CheckMatcher auto matcher) {
 	bool passed = check(in, matcher);
-	assert(passed);
+	assert_assume(passed);
 }
 
 struct skip_until {
